@@ -64,6 +64,31 @@ def print_pattern_analysis():
     print("#-------------------")
 
 def print_pattern_score(title : str, cross_score : float, x_scroe : float, judgment : str, expected : str):
+    print(title)
     print(f"Cross 점수 : {cross_score}")
     print(f"X 점수 : {x_scroe}")
-    print(f"판정: {judgment} | expected: {expected} | {'PASS' if judgment == expected else 'FAIL'}")
+    print(f"판정: {judgment} | expected: {expected} | {'PASS' if check_judgment(judgment, expected) else 'FAIL'}")
+
+def check_judgment(judgment : str, expected : str) -> bool:
+    crosss = ["Cross", "cross", "+"]
+    xs = ["x", "X"]
+
+    judgment_result = ""
+    expected_reuslt = ""
+
+    if judgment in crosss:
+        judgment_result = "Cross"
+
+    if judgment in xs:
+        judgment_result = "X"
+
+    if expected in crosss:
+        expected_result = "Cross"
+
+    if expected in xs:
+        expected_result = "X"
+
+    if judgment_result == expected_result:
+        return True
+
+    return False

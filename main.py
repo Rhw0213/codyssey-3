@@ -58,16 +58,41 @@ def mode_file():
     input_13_1 = copy.deepcopy(data["patterns"]["size_13_1"]["input"])
     input_13_1e = copy.deepcopy(data["patterns"]["size_13_1"]["expected"])
 
+    input_13_2 = copy.deepcopy(data["patterns"]["size_13_2"]["input"])
+    input_13_2e = copy.deepcopy(data["patterns"]["size_13_2"]["expected"])
+
+    input_25_1 = copy.deepcopy(data["patterns"]["size_25_1"]["input"])
+    input_25_1e = copy.deepcopy(data["patterns"]["size_25_1"]["expected"])
+
+    input_25_2 = copy.deepcopy(data["patterns"]["size_25_2"]["input"])
+    input_25_2e = copy.deepcopy(data["patterns"]["size_25_2"]["expected"])
+
     score_5_1_cross = mac(input_5_1, filter_5["cross"])
     score_5_2_cross = mac(input_5_2, filter_5["cross"])
     score_13_1_cross = mac(input_13_1, filter_13["cross"])
+    score_13_2_cross = mac(input_13_2, filter_13["cross"])
+    score_25_1_cross = mac(input_25_1, filter_25["cross"])
+    score_25_2_cross = mac(input_25_2, filter_25["cross"])
 
     score_5_1_x = mac(input_5_1, filter_5["x"])
     score_5_2_x = mac(input_5_2, filter_5["x"])
     score_13_1_x = mac(input_13_1, filter_13["x"])
+    score_13_2_x = mac(input_13_2, filter_13["x"])
+    score_25_1_x = mac(input_25_1, filter_25["x"])
+    score_25_2_x = mac(input_25_2, filter_25["x"])
 
     print_pattern_analysis()
-    print_pattern_score("size_5_1", score_5_1_cross, score_5_1_x, check_judgment(score_5_1_cross, score_5_1_x), input_5_1e)
+    print_pattern_score("size_5_1", score_5_1_cross, score_5_1_x, check_judgment(score_5_1_cross, score_5_1_x), change_words(input_5_1e))
+    print()
+    print_pattern_score("size_5_2", score_5_2_cross, score_5_2_x, check_judgment(score_5_2_cross, score_5_2_x), change_words(input_5_2e))
+    print()
+    print_pattern_score("size_13_1", score_13_1_cross, score_13_1_x, check_judgment(score_13_1_cross, score_13_1_x), change_words(input_13_1e))
+    print()
+    print_pattern_score("size_13_2", score_13_2_cross, score_13_2_x, check_judgment(score_13_2_cross, score_13_2_x), change_words(input_13_2e))
+    print()
+    print_pattern_score("size_25_1", score_25_1_cross, score_25_1_x, check_judgment(score_25_1_cross, score_25_1_x), change_words(input_25_1e))
+    print()
+    print_pattern_score("size_25_2", score_25_2_cross, score_25_2_x, check_judgment(score_25_2_cross, score_25_2_x), change_words(input_25_2e))
 
 def check_judgment(cross_score : float, x_score : float) -> str:
     if abs(cross_score - x_score) < EPSILON:
@@ -76,6 +101,16 @@ def check_judgment(cross_score : float, x_score : float) -> str:
     if cross_score > x_score:
         return "Cross"
     else:
+        return "X"
+
+def change_words(words : str) -> str:
+    crosss = ["Cross", "cross", "+"]
+    xs = ["x", "X"]
+
+    if words in crosss:
+        return "Cross"
+
+    if words in xs:
         return "X"
 
 
