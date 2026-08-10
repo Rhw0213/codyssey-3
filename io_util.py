@@ -40,3 +40,30 @@ def print_pattern():
     print("# [2] 패턴 입력")
     print("#-------------------")
     print("패턴 (3줄 입력, 공백 구분)")
+
+def print_result(judgment : bool, scoreA : int , scoreB : int, t: float, result : str):
+    print("#-------------------")
+    if judgment :
+        print("[3] MAC 결과")
+    else:
+        print("[3] MAC 결과 (판정 불가)")
+    print("#-------------------")
+    print(f"A 점수 {scoreA}")
+    print(f"B 점수 {scoreB}")
+    print(f"연산 시간(평균/10회): {t}")
+
+    if judgment:
+        print(f"판정: {result}")
+    else:
+        print(f"판정: 판정불가 (|A-B| < 1e-9)")
+
+
+def print_pattern_analysis():
+    print("#-------------------")
+    print("#[2] 패턴 분석(라벨 정규화 적용)")
+    print("#-------------------")
+
+def print_pattern_score(title : str, cross_score : float, x_scroe : float, judgment : str, expected : str):
+    print(f"Cross 점수 : {cross_score}")
+    print(f"X 점수 : {x_scroe}")
+    print(f"판정: {judgment} | expected: {expected} | {'PASS' if judgment == expected else 'FAIL'}")

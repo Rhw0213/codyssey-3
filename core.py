@@ -1,4 +1,5 @@
 from io_util import *
+from perf import *
 
 # --------------------------------------------
 # [설정] 상수 정의
@@ -17,10 +18,11 @@ PERF_SIZES = [3, 5, 13, 25]     #성능 측정 크기 목록
 def mac(pattern, filter_grid):
     total = 0.0
     n = len(pattern)
+
     for i in range(n):
         for j in range(n):
-            total += pattern[i][j] * filter_grid[i][j] 
-
-    return total
+            total += pattern[i][j] * filter_grid[i][j]
+                
+    return total 
 
 

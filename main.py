@@ -1,4 +1,7 @@
 from io_util import * 
+from core import *
+from data_file import *
+import copy
 
 def run():
     print_mode()
@@ -7,13 +10,14 @@ def run():
 
     if num == 1:
         mode_user()
+    elif num == 2:
+        mode_file()
 
 def mode_user():
     print_filter()
 
     print_filter_kind("A")
     filterA = []
-
     set_matrix(filterA)
 
     print_filter_kind("B")
@@ -23,6 +27,60 @@ def mode_user():
     print_pattern()
     pattern = []
     set_matrix(pattern)
+
+    start = get_time()
+    for _ in range(REPEAT_COUNT):
+        scoreA = mac(pattern, filterA)    
+        scoreB = mac(pattern, filterB)
+
+    end = get_time()
+    elapsed = end - start    
+
+    score = scoreA - scoreB
+    judgment = abs(score) > EPSILON 
+
+    print_result(judgment, scoreA, scoreB, elapsed, "B" if score < 0 else "A")
+
+def mode_file():
+    data = load_file()
+    filters = data["filters"]
+
+    filter_5 = copy.deepcopy(filters["size_5"])
+    filter_13 = copy.deepcopy(filters["size_13"])
+    filter_25 = copy.deepcopy(filters["size_25"])
+
+    input_5_1 = copy.deepcopy(data["patterns"]["size_5_1"]["input"])
+    input_5_1e = copy.deepcopy(data["patterns"]["size_5_1"]["expected"])
+
+    input_5_2 = copy.deepcopy(data["patterns"]["size_5_2"]["input"])
+    input_5_2e = copy.deepcopy(data["patterns"]["size_5_2"]["expected"])
+
+    input_13_1 = copy.deepcopy(data["patterns"]["size_13_1"]["input"])
+    input_13_1e = copy.deepcopy(data["patterns"]["size_13_1"]["expected"])
+
+    score_5_1_cross = mac(input_5_1, filter_5["cross"])
+    score_5_2_cross = mac(input_5_2, filter_5["cross"])
+    score_13_1_cross = mac(input_13_1, filter_13["cross"])
+
+    score_5_1_x = mac(input_5_1, filter_5["x"])
+    score_5_2_x = mac(input_5_2, filter_5["x"])
+    score_13_1_x = mac(input_13_1, filter_13["x"])
+
+    print_pattern_analysis()
+    print_pattern_score("size_5_1", score_5_1_cross, score_5_1_x, check_judgment(score_5_1_cross, score_5_1_x), input_5_1e)
+
+def check_judgment(cross_score : float, x_score : float) -> str:
+    if abs(cross_score - x_score) < EPSILON:
+        return "UNDECIDED"
+
+    if cross_score > x_score:
+        return "Cross"
+    else:
+        return "X"
+
+
+
+
 
 def set_matrix(result : list) -> None:
     for i in range(3):
