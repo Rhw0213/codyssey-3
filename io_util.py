@@ -27,11 +27,16 @@ def print_mode():
     print("1. 사용자 입력(3 x 3)")
     print("2. data.json 분석")
 
-def print_filter(words : str):
+def print_filter():
     print("#-------------------")
     print("#[1] 필터 입력")
     print("#-------------------")
 
-def print_filter_kind(words : str)
+def print_filter_kind(words : str):
     print(f"필터 {words} (3줄 입력, 공백 구분)")
 
+def print_pattern():
+    print("#-------------------")
+    print("# [2] 패턴 입력")
+    print("#-------------------")
+    print("패턴 (3줄 입력, 공백 구분)")

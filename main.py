@@ -13,23 +13,23 @@ def mode_user():
 
     print_filter_kind("A")
     filterA = []
+
     set_matrix(filterA)
 
     print_filter_kind("B")
     filterB = []
     set_matrix(filterB)    
 
+    print_pattern()
+    pattern = []
+    set_matrix(pattern)
+
 def set_matrix(result : list) -> None:
     for i in range(3):
-        for j in range(3):
-            result[i][j] = input_numbers("필터 A (3줄 입력, 공백 구분)")[j]
-
-def input_3X3():
-
+            result.append(input_numbers(""))
 
 def main():
-    print(input_number("숫자를 입력하세요 : "))
-
+    run()
 
 if __name__ == "__main__":
     main()
