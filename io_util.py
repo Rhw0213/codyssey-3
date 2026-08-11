@@ -92,3 +92,14 @@ def check_judgment(judgment : str, expected : str) -> bool:
         return True
 
     return False
+
+def print_alaylze_title(time5 : float, time13 : float, time25 : float):
+    print("#-------------------")
+    print("성능 분석(평균/10회)")
+    print("#-------------------")
+    print("크기  평균시간(ms)  연산횟수")
+    print("--------------------")
+    print(f"5x5 {time5:.10f}, 25")
+    print(f"13x13 {time13:.10f}, 169")
+    print(f"25x25 {time25:.10f}, 625")
+

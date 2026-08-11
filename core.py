@@ -16,13 +16,16 @@ LABEL_UNDECIDED = "UNDECIDED"   #판정 불가
 PERF_SIZES = [3, 5, 13, 25]     #성능 측정 크기 목록
 
 def mac(pattern, filter_grid):
-    total = 0.0
     n = len(pattern)
 
-    for i in range(n):
-        for j in range(n):
-            total += pattern[i][j] * filter_grid[i][j]
+    start = get_time()
+    for _ in range(REPEAT_COUNT):
+        total = 0.0
+        for i in range(n):
+            for j in range(n):
+                total += pattern[i][j] * filter_grid[i][j]
+    end = get_time()
                 
-    return total 
+    return total, end - start
 
 

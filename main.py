@@ -28,18 +28,13 @@ def mode_user():
     pattern = []
     set_matrix(pattern)
 
-    start = get_time()
-    for _ in range(REPEAT_COUNT):
-        scoreA = mac(pattern, filterA)    
-        scoreB = mac(pattern, filterB)
-
-    end = get_time()
-    elapsed = end - start    
+    scoreA, elapsedA = mac(pattern, filterA)    
+    scoreB, elapsedB = mac(pattern, filterB)
 
     score = scoreA - scoreB
     judgment = abs(score) > EPSILON 
 
-    print_result(judgment, scoreA, scoreB, elapsed, "B" if score < 0 else "A")
+    print_result(judgment, scoreA, scoreB, elapsedA, "B" if score < 0 else "A")
 
 def mode_file():
     data = load_file()
@@ -67,19 +62,19 @@ def mode_file():
     input_25_2 = copy.deepcopy(data["patterns"]["size_25_2"]["input"])
     input_25_2e = copy.deepcopy(data["patterns"]["size_25_2"]["expected"])
 
-    score_5_1_cross = mac(input_5_1, filter_5["cross"])
-    score_5_2_cross = mac(input_5_2, filter_5["cross"])
-    score_13_1_cross = mac(input_13_1, filter_13["cross"])
-    score_13_2_cross = mac(input_13_2, filter_13["cross"])
-    score_25_1_cross = mac(input_25_1, filter_25["cross"])
-    score_25_2_cross = mac(input_25_2, filter_25["cross"])
+    score_5_1_cross , elapsed5_1_c = mac(input_5_1, filter_5["cross"])
+    score_5_2_cross , elapsed5_2_c = mac(input_5_2, filter_5["cross"])
+    score_13_1_cross, elapsed13_1_c = mac(input_13_1, filter_13["cross"])
+    score_13_2_cross, elapsed13_2_c = mac(input_13_2, filter_13["cross"])
+    score_25_1_cross, elapsed25_1_c = mac(input_25_1, filter_25["cross"])
+    score_25_2_cross, elapsed25_2_c = mac(input_25_2, filter_25["cross"])
 
-    score_5_1_x = mac(input_5_1, filter_5["x"])
-    score_5_2_x = mac(input_5_2, filter_5["x"])
-    score_13_1_x = mac(input_13_1, filter_13["x"])
-    score_13_2_x = mac(input_13_2, filter_13["x"])
-    score_25_1_x = mac(input_25_1, filter_25["x"])
-    score_25_2_x = mac(input_25_2, filter_25["x"])
+    score_5_1_x , elapsed5_1_x  = mac(input_5_1, filter_5["x"])
+    score_5_2_x , elapsed5_2_x  = mac(input_5_2, filter_5["x"])
+    score_13_1_x, elapsed13_1_x = mac(input_13_1, filter_13["x"])
+    score_13_2_x, elapsed13_2_x = mac(input_13_2, filter_13["x"])
+    score_25_1_x, elapsed25_1_x = mac(input_25_1, filter_25["x"])
+    score_25_2_x, elapsed25_2_x = mac(input_25_2, filter_25["x"])
 
     print_pattern_analysis()
     print_pattern_score("size_5_1", score_5_1_cross, score_5_1_x, check_judgment(score_5_1_cross, score_5_1_x), change_words(input_5_1e))
@@ -93,6 +88,8 @@ def mode_file():
     print_pattern_score("size_25_1", score_25_1_cross, score_25_1_x, check_judgment(score_25_1_cross, score_25_1_x), change_words(input_25_1e))
     print()
     print_pattern_score("size_25_2", score_25_2_cross, score_25_2_x, check_judgment(score_25_2_cross, score_25_2_x), change_words(input_25_2e))
+
+    print_alaylze_title(elapsed5_1_x, elapsed13_1_x, elapsed25_1_x)
 
 def check_judgment(cross_score : float, x_score : float) -> str:
     if abs(cross_score - x_score) < EPSILON:
@@ -112,10 +109,6 @@ def change_words(words : str) -> str:
 
     if words in xs:
         return "X"
-
-
-
-
 
 def set_matrix(result : list) -> None:
     for i in range(3):
