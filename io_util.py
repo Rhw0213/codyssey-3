@@ -63,11 +63,12 @@ def print_pattern_analysis():
     print("#[2] 패턴 분석(라벨 정규화 적용)")
     print("#-------------------")
 
-def print_pattern_score(title : str, cross_score : float, x_scroe : float, judgment : str, expected : str):
+def print_pattern_score(title : str, cross_score : float, x_scroe : float, judgment : str, expected : str)->str:
     print(title)
     print(f"Cross 점수 : {cross_score}")
     print(f"X 점수 : {x_scroe}")
     print(f"판정: {judgment} | expected: {expected} | {'PASS' if check_judgment(judgment, expected) else 'FAIL'}")
+    return judgment
 
 def check_judgment(judgment : str, expected : str) -> bool:
     crosss = ["Cross", "cross", "+"]
@@ -102,4 +103,12 @@ def print_alaylze_title(time5 : float, time13 : float, time25 : float):
     print(f"5x5 {time5:.10f}, 25")
     print(f"13x13 {time13:.10f}, 169")
     print(f"25x25 {time25:.10f}, 625")
+
+def print_result_2(total_count : int, pass_count : int, fail_count : int):
+    print("#-------------------")
+    print("[4]결과 요약")
+    print("#-------------------")
+    print(f"총 테스트: {total_count}")
+    print(f"통과 : {pass_count}")
+    print(f"실패 : {fail_count}")
 
